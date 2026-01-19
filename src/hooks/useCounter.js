@@ -2,13 +2,13 @@ import { useState } from 'react';
 
 export const useCounter = () => {
   const [count, setCount] = useState(0);
-  const [isPositive, setIsPositive] = useState(true);
+  const [isAddition, setIsAddition] = useState(true);
   const reset = () => setCount(0);
-  const reverse = () => setIsPositive(!isPositive);
-  const mode = isPositive ? "increment" : "decrement";
-  const calculate = isPositive
+  const toggleAddition = () => setIsAddition(!isAddition);
+  const operation = isAddition ? "Add" : "Subtract";
+  const calculate = isAddition
     ? () => setCount((currentCount) => currentCount + 1)
     : () => setCount((currentCount) => currentCount - 1);
 
-  return { count, calculate, mode, reverse, reset };
+  return { count, calculate, operation, toggleAddition, reset };
 }

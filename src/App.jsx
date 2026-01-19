@@ -5,7 +5,7 @@ const TwitterFjordLogo = "https://pbs.twimg.com/profile_images/19101840465017610
 const ColorFjordLogo = "https://bootcamp.fjord.jp/assets/pjord-face-aa4bc4d1d65daeea2ff3d6b159250abf36b904166353752ac457950e3b1381d3.svg"
 
 function App() {
-  const { count, calculate, mode, reset, reverse } = useCounter();
+  const { count, calculate, operation, reset, toggleAddition } = useCounter();
 
   return (
     <>
@@ -23,10 +23,10 @@ function App() {
           Current count is {count}
         </p>
         <button onClick={() => calculate()}>
-          {mode}
+          {operation} 1
         </button>
-        <button onClick={() => reverse()}>
-          Reverse
+        <button onClick={() => toggleAddition()}>
+          Reverse operation
         </button>
         <button onClick={() => reset()}>
           Reset
